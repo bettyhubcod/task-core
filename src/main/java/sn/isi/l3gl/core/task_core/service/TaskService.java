@@ -39,4 +39,8 @@ public class TaskService {
         }
 
     }
+
+    public long countCompletedTasks() {
+        return taskRepository.countByStatus(Status.DONE);
+    }
 }
