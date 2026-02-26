@@ -6,6 +6,8 @@ import org.springframework.transaction.annotation.Transactional;
 import sn.isi.l3gl.core.task_core.entite.Task;
 import sn.isi.l3gl.core.task_core.repository.TaskRepository;
 
+import java.util.List;
+
 @Service
 @Transactional
 public class TaskService {
@@ -17,5 +19,8 @@ public class TaskService {
 
     public Task createTask(Task task){
         return taskRepository.save(task);
+    }
+    public List<Task> listTasks(){
+        return taskRepository.findAll();
     }
 }
